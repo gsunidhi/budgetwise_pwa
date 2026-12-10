@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b5e20" />
+  <title>BudgetWise PWA</title>
+  <link rel="icon" href="data:," />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>BudgetWise</h1>
+    <button id="installBtn" class="btn-secondary hidden" type="button">Install App</button>
+  </header>
+
+  <main class="container">
+    <!-- Summary Cards -->
+    <section class="summary-grid" aria-label="Budget Summary">
+      <article class="card">
+        <span class="label">Income</span>
+        <strong id="totalIncome" class="value">₹0</strong>
+      </article>
+      <article class="card">
+        <span class="label">Outflow &amp; Investments</span>
+        <strong id="totalOutflow" class="value">₹0</strong>
+      </article>
+      <article class="card">
+        <span class="label">Net Retained</span>
+        <strong id="netRetained" class="value">₹0</strong>
+      </article>
+    </section>
+
+    <!-- Statement Upload & Quick Add -->
+    <section class="actions-grid">
+      <div class="card">
+        <h2>Import Statement (CSV)</h2>
+        <input id="csvInput" type="file" accept=".csv,text/csv" />
+        <p id="importStatus" class="hint">Upload a CSV with Date, Description, Debit, Credit.</p>
+      </div>
+
+      <form id="quickAddForm" class="card">
+        <h2>Quick Add Entry</h2>
+        <div class="form-row">
+          <input id="descInput" type="text" placeholder="Description (e.g., Swiggy)" required />
+          <input id="amountInput" type="number" step="0.01" placeholder="Amount (₹)" required />
+        </div>
+        <div class="form-row">
+          <select id="typeInput">
+            <option value="expense">Expense / Investment</option>
+            <option value="income">Income</option>
+          </select>
+          <input id="categoryInput" type="text" placeholder="Category (e.g., Dining)" value="General" />
+          <button type="submit" class="btn-primary">Add</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Transactions List -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Transactions</h2>
+        <button id="clearBtn" class="btn-danger" type="button">Reset</button>
+      </div>
+      <ul id="txList" class="tx-list"></ul>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="nav-item active" data-view="all">Overview</button>
+    <button type="button" class="nav-item" data-view="income">Income</button>
+    <button type="button" class="nav-item" data-view="expense">Outflow</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
